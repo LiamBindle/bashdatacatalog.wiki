@@ -2,7 +2,7 @@ This page is a work in progress.
 
 ## Set up instructions
 
-### In an existing GEOS-Chem input data repository
+### For existing GEOS-Chem input data repository
 This section covers how you can start using the bashdatacatalog in an existing GEOS-Chem input data repository (ExtData/) on your local machine.
 
 1. Navigate to your local GEOS-Chem input data repository (ExtData/).
