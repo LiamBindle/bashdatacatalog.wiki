@@ -20,7 +20,7 @@ The first mechanism is the enable/disable switch in column 3 of a catalog file. 
 The second mechanism is the optional date range in catalog queries. This mechanism operates at the file-level, and it is the only way to filter-out temporal files that aren't needed for your simulation period.    
 
 ### Caveats
-Queries on GEOS-Chem input data catalogs **dont give the exact minimum input file requirements** like a dry-run would. Instead, the data catalogs are **meant to organize input data at a high-level**, so that you (a human) can select the data collections you need. This means query results will include more input files than strictly necessary, but **in practice, it is a relatively small overhead**. The benefit of this intentional limitation is that the catalog system is much simpler to use and maintain.
+Queries on GEOS-Chem input data catalogs **dont give the exact minimum input file requirements** like a dry-run would. Instead, the data catalogs are **meant to organize input data at a high-level**, so that you (a human) can select the data collections you need. This means query results will include more input files than strictly necessary, but **in practice, it is a relatively small overhead**. By restricting the granularity of selection and filtering, the catalogging system is a lot simpler to use and maintain.
 
 Here are the specifics of the "extra" data that query results will include:
 - For climatological data collections, the first and last year of data are considered "always required" (i.e., results of queries with date ranges will always include the first and last year of climatology data).
