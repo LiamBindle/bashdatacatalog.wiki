@@ -1,6 +1,8 @@
 This page is a work in progress.
 
-## Inplace Set Up Instructions
+## Set up instructions
+
+### In an existing GEOS-Chem input data repository
 This section covers how you can start using the bashdatacatalog in an existing GEOS-Chem input data repository (ExtData/) on your local machine.
 
 1. Navigate to your local GEOS-Chem input data repository (ExtData/).
@@ -9,9 +11,7 @@ This section covers how you can start using the bashdatacatalog in an existing G
 4. Run `bashdatacatalog CatalogFiles/*.csv fetch` (run this at the root-level of your data repository). 
 
 
-## Selecting and Filtering Input Data
-
-:exclamation: This is the single most important section to read.
+## Important limitations
 
 There are only two mechanisms for selecting and filtering data files with the bashdatacatalog. 
 
@@ -19,7 +19,7 @@ The first mechanism is the enable/disable switch in column 3 of a catalog file. 
 
 The second mechanism is the optional date range in catalog queries. This mechanism operates at the file-level, and it is the only way to filter-out temporal files that aren't needed for your simulation period.    
 
-### Important Caveat
+### Caveats
 Queries on GEOS-Chem input data catalogs dont give the exact minimum input file requirements like a dry-run would. The data catalogs are meant to organize input data at a high-level, so that you (a human) can select the data collections you need. In practice, this queries on catalogs will return more input files than what is strictly necessary, but in reality this overhead is relatively small. The benefit of this intentional limitation is that the catalog system is much simpler to use and maintain.
 
 Here are the specifics of the "extra" data that query results will include:
