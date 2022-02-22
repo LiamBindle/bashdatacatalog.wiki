@@ -1,4 +1,34 @@
-# This page is a work in progress.
+🚧 bashdatacatalog v0.1.0 will be released on February 28 2022. This page is still a work in progress.
+
+## Terminology
+
+There are two important terms you should understand before starting:
+
+- _data collection_ - A data collection is an input data directory. For example, HEMCO/CEDS/v2021-06 is a single data collection.
+- _catalog file_ - A file that groups data collections together. For example, the following catalog file specifies the _data collections_ for emissions inputs for GEOS-Chem v13.2: [EmissionsInputs.csv](https://github.com/geoschem/input-data-catalogs/blob/e4996c753033b0034795e07f52e7f6c53a0abd8c/EmissionsInputs.csv). 
+
+## Overview 
+
+GEOS-Chem input data is divided into 4 catalogs: `MeteorologicalInputs.csv`, `EmissionsInputs.csv`, `ChemistryInputs.csv`, and `InitialConditions.csv`. Scientific updates in X.Y versions of GEOS-Chem often introduce new collections with updated emissions, chemistry inputs, and initial condition, so certain catalogs are version-specific:
+
+|Catalog| GEOS-Chem X.Y Version-Specific? |
+|---|:---:|
+|MeteorologicalInputs.csv| No | 
+|EmissionsInputs.csv| Yes |
+|ChemistryInputs.csv| Yes |
+|InitialConditions.csv| Yes |
+
+In general, the workflow for downloading GEOS-Chem input data is:
+
+1. **Download catalog files** you need. These catalogs define the data collections (input data) that GEOS-Chem needs.
+    1. _(Optional)_ If you are using any optional emissions or specialty simulations, enable the appropriate collections in your catalogs (column 3 of a catalog file).
+2. **Fetch collection metadata** by running `bashdatacatalog-fetch`. This downloads metadata for each active _collection_ in your _catalogs_ which includes the files in every collection, their checksums, and other details. 
+3. **Generate a list of the files you need to download** by running `bashdatacatalog-list`. There are a variety of output formats to choose from (e.g., as download list for cURL, wget, or Globus) along with a variety of options (e.g., filtering by a date range, or only listing missing files).
+
+
+
+
+## Installation
 
 ## Set up instructions
 
