@@ -40,7 +40,7 @@ $ bash <(curl -s https://raw.githubusercontent.com/LiamBindle/bashdatacatalog/ma
 _Note: These set up instructions work for pre-existing (in-place set up) and new copies of the GEOS-Chem input data._
 
 
-### 1. Download input data catalogs
+### Download input data catalogs
 
 First, create a directory to house your catalog files. Navigate to the top-level of the GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.) and create a new directory called `InputDataCatalogs`. Inside this directory, create subdirectories for the GEOS-Chem versions you work with.
 
@@ -52,6 +52,9 @@ liam@/ExtData$ mkdir InputDataCatalogs/13.3  # " for 13.3-specific catalogs
 ```
 
 Next, download the catalogs for the GEOS-Chem versions you work with. Since `MeteorologicalInputs.csv` doesn't change between GEOS-Chem versions, put it in `InputDataCatalogs/`. Since `EmissionsInputs.csv`, `ChemistryInputs.csv`, and `InitialConditions.csv` do change between GEOS-Chem versions, put those in the version specific subdirectories. Input data catalogs can be downloaded from http://geoschemdata.wustl.edu/ExtData/DataCatalogs/.
+
+<details>
+<summary>Expand to see examples of downloading catalog files</summary>
 
 Download the catalog for metfields:
 ```console
@@ -73,7 +76,9 @@ liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData
 liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/EmissionsInputs.csv
 liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/InitialConditions.csv
 ```
-### 1.i _(Optional)_ Modify catalogs to activate/disable certain collections
+</details>
+
+### _(Optional)_ Modify catalogs to activate/disable certain collections
 
 Column 3 of a catalog file is a boolean flag that enables/disable each collection. By default, only the collections that are required for an out-of-the-box GC-Classic and GCHP simulation are enabled (they have a `1` in column 3). Column 3 is where you can customize active collections according to the simulations you plan on running. You will need to modify column 3 if you use
 - GEOS-FP or nested grid metfields,
