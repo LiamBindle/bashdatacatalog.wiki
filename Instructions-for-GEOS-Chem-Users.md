@@ -35,6 +35,65 @@ Refer to the [Installation Instructions](https://github.com/LiamBindle/bashdatac
 $ bash <(curl -s https://raw.githubusercontent.com/LiamBindle/bashdatacatalog/main/install.sh)
 ```
 
+## Set Up Instructions
+
+_Note: These set up instructions work for pre-existing (in-place set up) and new copies of the GEOS-Chem input data._
+
+
+### 1. Download input data catalogs
+
+First, create a directory to house your catalog files. Navigate to the top-level of the GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.) and create a new directory called `InputDataCatalogs`. Inside this directory, create subdirectories for the GEOS-Chem versions you work with.
+
+```console
+liam@~$ cd /ExtData  # navigate to GEOS-Chem data
+liam@/ExtData$ mkdir InputDataCatalogs       # new directory for catalog files
+liam@/ExtData$ mkdir InputDataCatalogs/13.2  # " for 13.2-specific catalogs
+liam@/ExtData$ mkdir InputDataCatalogs/13.3  # " for 13.3-specific catalogs
+```
+
+Next, download the catalogs for the GEOS-Chem versions you work with. Since `MeteorologicalInputs.csv` doesn't change between GEOS-Chem versions, put it in `InputDataCatalogs/`. Since `EmissionsInputs.csv`, `ChemistryInputs.csv`, and `InitialConditions.csv` do change between GEOS-Chem versions, put those in the version specific subdirectories. Input data catalogs can be downloaded from http://geoschemdata.wustl.edu/ExtData/DataCatalogs/.
+
+Download the catalog for metfields:
+```console
+liam@/ExtData$ cd InputDataCatalogs
+liam@/ExtData/InputDataCatalogs$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/MeteorologicalInputs.csv
+```
+
+Download the 13.2-specific catalogs:
+```console
+liam@/ExtData/InputDataCatalogs$ cd 13.2
+liam@/ExtData/InputDataCatalogs/13.2$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/ChemistryInputs.csv
+liam@/ExtData/InputDataCatalogs/13.2$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/EmissionsInputs.csv
+liam@/ExtData/InputDataCatalogs/13.2$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/InitialConditions.csv
+```
+Download the 13.3-specific catalogs:
+```console
+liam@/ExtData/InputDataCatalogs/13.2$ cd ../13.3
+liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/ChemistryInputs.csv
+liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/EmissionsInputs.csv
+liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/InitialConditions.csv
+```
+### 1.i _(Optional)_ Modify catalogs to activate/disable certain collections
+
+Column 3 of a catalog file is a boolean flag that enables/disable each collection. By default, only the collections that are required for an out-of-the-box GC-Classic and GCHP simulation are enabled (they have a `1` in column 3). Column 3 is where you can customize active collections according to the simulations you plan on running. You will need to modify column 3 if you use
+- GEOS-FP or nested grid metfields,
+- optional emissions, or
+- specialty simulations
+
+As an example, lets configure MeteorologicalInputs.csv so that the collection with GEOS-FP 0.25°x0.3125° global fields is activated. Open MeteorologicalInputs.csv with your preferred text or CSV editor and make the following modification
+
+```diff
+ Path to collection,Canonical collection (URL),Enabled,Notes
+-GEOS_0.25x0.3125_AS/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_AS/GEOS_FP,0,
++GEOS_0.25x0.3125_AS/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_AS/GEOS_FP,1,
+ GEOS_0.25x0.3125_CH/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_CH/GEOS_FP,0,
+ GEOS_0.25x0.3125_EU/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_EU/GEOS_FP,0,
+ GEOS_0.25x0.3125/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125/GEOS_FP,0,
+```
+
+
+**Note:** Over time we will improve the documentation of what collections are needed when. In the mean time, refer to column 4 for notes on when a collection is needed. If you have questions, please [open an issue on GitHub](https://github.com/geoschem/input-data-catalogs/issues/new/choose).
+
 ## Set up instructions
 
 ### For existing GEOS-Chem input data repository
