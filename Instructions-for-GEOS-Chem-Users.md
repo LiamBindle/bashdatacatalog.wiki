@@ -25,10 +25,13 @@ In general, the workflow for downloading GEOS-Chem input data is:
 2. **Fetch collection metadata** by running `bashdatacatalog-fetch`. This downloads metadata for each active _collection_ in your _catalogs_ which includes the files in every collection, their checksums, and other details. 
 3. **Generate a list of the files you need to download** by running `bashdatacatalog-list`. There are a variety of output formats to choose from (e.g., as download list for cURL, wget, or Globus) along with a variety of options (e.g., filtering by a date range, or only listing missing files).
 
-
-
-
 ## Installation
+
+Refer to the [Installation Instructions](https://github.com/LiamBindle/bashdatacatalog/wiki/1.-Installation). In brief, run the following command, answer the prompts, and restart your terminal.
+
+```console
+$ bash <(curl -s https://raw.githubusercontent.com/LiamBindle/bashdatacatalog/main/install.sh)
+```
 
 ## Set up instructions
 
