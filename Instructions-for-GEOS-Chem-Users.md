@@ -1,5 +1,7 @@
 🚧 bashdatacatalog v0.1.0 will be released on February 28 2022. This page is still a work in progress.
 
+This page is a standalone summary of bashdatacatalog instructions for GEOS-Chem users.
+
 ## Terminology
 
 There are two important terms you should understand before starting:
