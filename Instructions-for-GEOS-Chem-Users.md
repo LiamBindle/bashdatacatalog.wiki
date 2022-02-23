@@ -88,27 +88,125 @@ Column 3 of a catalog file is a boolean flag that enables/disable each collectio
 As an example, lets configure MeteorologicalInputs.csv so that the collection with GEOS-FP 0.25°x0.3125° global fields is activated. Open MeteorologicalInputs.csv with your preferred text or CSV editor and make the following modification
 
 ```diff
- Path to collection,Canonical collection (URL),Enabled,Notes
--GEOS_0.25x0.3125_AS/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_AS/GEOS_FP,0,
-+GEOS_0.25x0.3125_AS/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_AS/GEOS_FP,1,
+ GEOS_0.25x0.3125_AS/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_AS/GEOS_FP,0,
  GEOS_0.25x0.3125_CH/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_CH/GEOS_FP,0,
  GEOS_0.25x0.3125_EU/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_EU/GEOS_FP,0,
- GEOS_0.25x0.3125/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125/GEOS_FP,0,
+-GEOS_0.25x0.3125/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125/GEOS_FP,0,
++GEOS_0.25x0.3125/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125/GEOS_FP,1,
+ GEOS_0.25x0.3125_NA/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125_NA/GEOS_FP,0,
+ GEOS_0.5x0.625_AS/GEOS_FP,http://geoschemdata.wustl.edu/ExtData/GEOS_0.5x0.625_AS/GEOS_FP,0,
+ GEOS_0.5x0.625_AS/MERRA2,http://geoschemdata.wustl.edu/ExtData/GEOS_0.5x0.625_AS/MERRA2,0,
 ```
-
 
 **Note:** Over time we will improve the documentation of what collections are needed when. In the mean time, refer to column 4 for notes on when a collection is needed. If you have questions, please [open an issue on GitHub](https://github.com/geoschem/input-data-catalogs/issues/new/choose).
 
-## Set up instructions
+## Usage Instructions
 
-### For existing GEOS-Chem input data repository
-This section covers how you can start using the bashdatacatalog in an existing GEOS-Chem input data repository (ExtData/) on your local machine.
+❗ **IMPORTANT:** You should always run bashdatacatalog commands from the top-level of your GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.); otherwise, the paths to data collections will be interpreted incorrect (column 1 of a catalog).
 
-1. Navigate to your local GEOS-Chem input data repository (ExtData/).
-2. Create a directory called CatalogFiles/ (or whatever you want to name it). This is where you will store the catalog files that specify your input data requirements (you maintain these files).
-3. Download the catalog files for the versions of GEOS-Chem that you want to use. Put them in your `CatalogFiles/` directory. Make any edits you want to the catalog files (e.g., enabling the metfield collections that you need).
-4. Run `bashdatacatalog CatalogFiles/*.csv fetch` (run this at the root-level of your data repository). 
+Navigate to the top-level of your GEOS-Chem data directory. Before you can run list commands, you need to fetch collection metadata. This is done with the `bashdatacatalog-fetch` command which takes catalog files as its arguments. See `bashdatacatalog-fetch -h` for more details. 
 
+```console
+liam@~$ cd /ExtData
+liam@/ExtData$ bashdatacatalog-fetch InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
+```
+<details>
+<summary>Click to see expected output</summary>
+
+```console
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/CHEM_INPUTS/FastJ_201204/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/CHEM_INPUTS/FAST_JX/v2020-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/CHEM_INPUTS/Linoz_200910/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/CHEM_INPUTS/Olson_Land_Map_201203/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/CHEM_INPUTS/UCX_201403/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/GEOS_0.25x0.3125/GEOS_FP/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/GEOS_0.5x0.625/MERRA2/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/GEOS_2x2.5/MERRA2/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/GEOSCHEM_RESTARTS/GC_13.0.0/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/GEOSCHEM_RESTARTS/v2021-09/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/ACET/v2014-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/AEIC/v2015-01/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/AFCID/v2018-04/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/ALD2/v2017-03/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/AnnualScalar/v2014-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/APEI/v2016-11/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/BIOFUEL/v2019-08/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/BROMINE/v2015-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/C2H6_2010/v2019-06/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/CEDS/v2021-06/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/CH3I/v2014-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/CMIP6/v2020-03/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/DICE_Africa/v2016-10/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/DMS/v2015-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/DUST_DEAD/v2019-06/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/EDGARv42/v2015-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/EDGARv43/v2016-11/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/GEIA/v2014-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/GFED4/v2015-10/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/GFED4/v2020-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/GMI/v2015-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/HTAP/v2015-03/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/IODINE/v2020-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/LIGHTNOX/v2014-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/MASKS/v2018-09/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/MASKS/v2019-05/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/MEGAN/v2018-05/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/MEGAN/v2020-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/MODIS_CHLR/v2019-11/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/MOH/v2019-12/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/MULTI_ICE/v2021-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/NEI2005/v2014-09/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/NEI2011/v2017-02-MM_for_GCHP/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/NEI2016/v2021-06/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/NH3/v2018-04/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/NH3/v2019-08/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/NOAA_GMD/v2018-01/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OCEAN_O3_DRYDEP/v2020-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OFFLINE_BIOVOC/v2019-10/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OFFLINE_DUST/v2019-01/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OFFLINE_DUST/v2021-08/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OFFLINE_LIGHTNING/v2020-03/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OFFLINE_SEASALT/v2019-01/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OFFLINE_SOILNOX/v2019-01/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OLSON_MAP/v2019-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/OMOC/v2018-01/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/PARANOX/v2015-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/POET/v2017-03/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/RCP/v2020-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/RONO2/v2019-05/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/RRTMG/v2018-11/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/SfcFix/v2019-12/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/SOA/v2014-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/SOILNOX/v2014-07/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/STRAT/v2015-01/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/TIMEZONES/v2015-02/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/TrashEmis/v2015-03/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/UVALBEDO/v2019-06/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/VerticalScaleFactors/v2021-05/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/VOLCANO/v2019-08/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/VOLCANO/v2021-09/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/XIAO/v2014-09/'
+Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/Yuan_XLAI/v2021-06/'
+```
+</details>
+
+Fetching downloads the latest metadata for every active collection in your catalogs. You should run `bashdatacatalog-fetch` whenever you add or modify a catalog, as well as periodically so you get updates to your collections (e.g., new files that were added to the `GEOS_0.25x0.3125/GEOS_FP` collection).
+
+Now you can run `bashdatacatalog-list` commands. You can tailor this command the generate various types of file lists with command-line arguments. See `bashdatacatalog-list -h` for details. A common use case is generating a list of required input files that missing locally.
+
+```console
+liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
+```
+
+Here, `-a` means "all" files (temporal files and static files), `-m` means "missing" (list files that are absent locally), `-r START,END` is the date-range of your simulation (you should add an extra day before/after your simulation), and the remaining arguments are the paths to your catalog files.
+
+The command is easily modified so that it generates a list of missing files that is compatible with `xargs curl` to download all the files you are missing:
+
+```console
+liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv | xargs curl
+```
+
+Here, '-f xargs-curl` means the output file list should be formatted for `xargs curl`.
 
 ## Important limitations
 
@@ -116,7 +214,7 @@ There are only two mechanisms for selecting and filtering data files with the ba
 
 The first mechanism is the enable/disable switch in column 3 of a catalog file. This mechanism operates at the collection-level, and it is the only way to "activate" or "deactivate" data collections according to types of simulations you run. Simulation type-specific and grid-specific collections are not handled automatically! Instead, you need to "activate" the appropriate collections in your catalog file. By default, the active collections in the default catalog files are for a "standard" GEOS-Chem simulation (MERRA-2, full chemistry). For example, if you plan to run nested NA simulations with MERRA-2 metfields, you will need to put a `1` in column 3 of your meteorological inputs catalog for the `GEOS_0.5x0.625_NA/MERRA2` collection.
 
-The second mechanism is the optional date range in catalog queries. This mechanism operates at the file-level, and it is the only way to filter-out temporal files that aren't needed for your simulation period.    
+The second mechanism is the optional date range in catalog queries. This mechanism operates at the file-level, and it is the only way to filter-out temporal files that aren't needed for your simulation period.
 
 ### Caveats
 Queries on GEOS-Chem input data catalogs **dont give the exact minimum input file requirements** like a dry-run would. Instead, the data catalogs are **meant to organize input data at a high-level**, so that you (a human) can select the data collections you need. This means query results will include more input files than strictly necessary, but **in practice, it is a relatively small overhead**. By restricting the granularity of selection and filtering, the catalogging system is a lot simpler to use and maintain.
