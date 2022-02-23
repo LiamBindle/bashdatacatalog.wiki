@@ -102,7 +102,7 @@ As an example, lets configure MeteorologicalInputs.csv so that the collection wi
 
 ## Usage Instructions
 
-❗ **IMPORTANT:** You should always run bashdatacatalog commands from the top-level of your GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.); otherwise, the paths to data collections will be interpreted incorrectly (column 1 of a catalog).
+❗ **IMPORTANT:** You should always run bashdatacatalog commands from the top-level of your GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.), otherwise, relative paths to data collections (column 1) will be interpreted incorrectly.
 
 Navigate to the top-level of your GEOS-Chem data directory. Before you can run list commands, you need to fetch collection metadata. This is done with the `bashdatacatalog-fetch` command which takes catalog files as its arguments. See `bashdatacatalog-fetch -h` for more details. 
 
