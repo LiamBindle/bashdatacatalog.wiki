@@ -35,7 +35,7 @@ Refer to the [Installation Instructions](https://github.com/LiamBindle/bashdatac
 $ bash <(curl -s https://raw.githubusercontent.com/LiamBindle/bashdatacatalog/main/install.sh)
 ```
 
-## Set Up Instructions
+## 💡 Set Up Instructions
 
 _Note: These set up instructions work for pre-existing (in-place set up) and new copies of the GEOS-Chem input data._
 
@@ -100,9 +100,9 @@ As an example, lets configure MeteorologicalInputs.csv so that the collection wi
 
 **Note:** Over time we will improve the documentation of what collections are needed when. In the mean time, refer to column 4 for notes on when a collection is needed. If you have questions, please [open an issue on GitHub](https://github.com/geoschem/input-data-catalogs/issues/new/choose).
 
-## Usage Instructions
+## 💡 Usage Instructions
 
-❗ **IMPORTANT:** You should always run bashdatacatalog commands from the top-level of your GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.), otherwise, relative paths to data collections (column 1) will be interpreted incorrectly.
+⚠️ **IMPORTANT:** You should always run bashdatacatalog commands from the top-level of your GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.), otherwise, relative paths to data collections (column 1) will be interpreted incorrectly.
 
 Navigate to the top-level of your GEOS-Chem data directory. First, you need to fetch collection metadata. This is done with the `bashdatacatalog-fetch` command which takes catalog files as its arguments. See `bashdatacatalog-fetch -h` for more details. 
 
@@ -208,7 +208,7 @@ liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl I
 
 Here, `-f xargs-curl` means the output file list should be formatted for piping into `xargs curl`.
 
-❗ You can find a list of useful list commands here: [Useful Commands](https://github.com/LiamBindle/bashdatacatalog/wiki/3.-Useful-Commands).
+📖 You can find a list of useful list commands here: [Useful Commands](https://github.com/LiamBindle/bashdatacatalog/wiki/3.-Useful-Commands).
 
 ## Important limitations
 
