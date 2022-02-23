@@ -104,7 +104,7 @@ As an example, lets configure MeteorologicalInputs.csv so that the collection wi
 
 ⚠️ **IMPORTANT:** You should always run bashdatacatalog commands from the top-level of your GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.), otherwise, relative paths to data collections (column 1) will be interpreted incorrectly.
 
-Navigate to the top-level of your GEOS-Chem data directory. First, you need to fetch collection metadata. This is done with the `bashdatacatalog-fetch` command which takes catalog files as its arguments. See `bashdatacatalog-fetch -h` for more details. 
+Navigate to the top-level of your GEOS-Chem data directory. First, you need to fetch collection metadata (the information about what files exist in each collection). This is done with the `bashdatacatalog-fetch` command which takes catalog files as its arguments. See `bashdatacatalog-fetch -h` for more details. 
 
 ```console
 liam@~$ cd /ExtData
@@ -190,9 +190,9 @@ Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/Yuan_XLAI/v2
 ```
 </details>
 
-Fetching downloads the latest metadata for every active collection in your catalogs. You should run `bashdatacatalog-fetch` whenever you add or modify a catalog, as well as periodically so you get updates to your collections (e.g., new files that were added to the `GEOS_0.25x0.3125/GEOS_FP` collection).
+Fetching downloads the latest metadata for every active collection in your catalogs. You should run `bashdatacatalog-fetch` whenever you add or modify a catalog, as well as periodically so you get updates to your collections (e.g., new meteorological data that is processed and added to the meteorological collections).
 
-Now you can run `bashdatacatalog-list` commands. You can tailor this command the generate various types of file lists with command-line arguments. See `bashdatacatalog-list -h` for details. A common use case is generating a list of required input files that missing locally.
+Now that you have fetched, you can run `bashdatacatalog-list` commands. You can tailor this command the generate various types of file lists using its command-line arguments. See `bashdatacatalog-list -h` for details. A common use case is generating a list of required input files that missing in your local file system.
 
 ```console
 liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
@@ -200,7 +200,7 @@ liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 InputDataCatalo
 
 Here, `-a` means "all" files (temporal files and static files), `-m` means "missing" (list files that are absent locally), `-r START,END` is the date-range of your simulation (you should add an extra day before/after your simulation), and the remaining arguments are the paths to your catalog files.
 
-The command is easily modified so that it generates a list of missing files that is compatible with `xargs curl` to download all the files you are missing:
+The command can be easily modified so that it generates a list of missing files that is compatible with `xargs curl` to download all the files you are missing:
 
 ```console
 liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv | xargs curl
