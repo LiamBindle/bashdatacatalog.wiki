@@ -208,6 +208,8 @@ liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl I
 
 Here, `-f xargs-curl` means the output file list should be formatted for piping into `xargs curl`.
 
+❗ You can find a list of useful list commands here: [Useful Commands](https://github.com/LiamBindle/bashdatacatalog/wiki/3.-Useful-Commands).
+
 ## Important limitations
 
 There are only two mechanisms for selecting and filtering data files with the bashdatacatalog. 
