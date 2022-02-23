@@ -107,7 +107,7 @@ As an example, lets configure MeteorologicalInputs.csv so that the collection wi
 Navigate to the top-level of your GEOS-Chem data directory. First, you need to fetch collection metadata (the information about what files exist in each collection). This is done with the `bashdatacatalog-fetch` command which takes catalog files as its arguments. See `bashdatacatalog-fetch -h` for more details. 
 
 ```console
-liam@~$ cd /ExtData
+liam@~$ cd /ExtData  # IMPORTANT: navigate to top-level of GEOS-Chem input data
 liam@/ExtData$ bashdatacatalog-fetch InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
 ```
 <details>
