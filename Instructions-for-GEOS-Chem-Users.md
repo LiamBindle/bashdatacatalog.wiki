@@ -206,7 +206,7 @@ The command is easily modified so that it generates a list of missing files that
 liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv | xargs curl
 ```
 
-Here, '-f xargs-curl` means the output file list should be formatted for `xargs curl`.
+Here, `-f xargs-curl` means the output file list should be formatted for piping into `xargs curl`.
 
 ## Important limitations
 
