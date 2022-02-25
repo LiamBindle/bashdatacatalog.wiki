@@ -8,3 +8,4 @@ This Wiki has instructions for using the bashdatacatalog.
 
 * For general set up, see [Install Instructions](https://github.com/LiamBindle/bashdatacatalog/wiki/1.-Installation)
 * For general usage, see [Basic Usage Instructions](https://github.com/LiamBindle/bashdatacatalog/wiki/2.-Basic-Usage)
+* For a list of useful commands, see [Useful Commands](https://github.com/LiamBindle/bashdatacatalog/wiki/3.-Useful-Commands)
