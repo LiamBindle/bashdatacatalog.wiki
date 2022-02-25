@@ -213,17 +213,43 @@ Here, `-f xargs-curl` means the output file list should be formatted for piping 
 
 📖 You can find a list of useful list commands here: [Useful Commands](https://github.com/LiamBindle/bashdatacatalog/wiki/3.-Useful-Commands).
 
-## Important limitations
+## Caveats
 
-There are only two mechanisms for selecting and filtering data files with the bashdatacatalog. 
+### Using the `-r` option to download data for the date range of a simulation
+When using the `-r` option in `bashdatacatalog-list` (date range filtering), you need to subtract/add 1 day to the start/end date of your simulation. This is because time interpolation at midnight needs the files for both days. 
 
-The first mechanism is the enable/disable switch in column 3 of a catalog file. This mechanism operates at the collection-level, and it is the only way to "activate" or "deactivate" data collections according to types of simulations you run. Simulation type-specific and grid-specific collections are not handled automatically! Instead, you need to "activate" the appropriate collections in your catalog file. By default, the active collections in the default catalog files are for a "standard" GEOS-Chem simulation (MERRA-2, full chemistry). For example, if you plan to run nested NA simulations with MERRA-2 metfields, you will need to put a `1` in column 3 of your meteorological inputs catalog for the `GEOS_0.5x0.625_NA/MERRA2` collection.
+For example, if you plan to run a simulation for 2019-01-01 to 2019-12-31, you should use an `-r` range like
 
-The second mechanism is the optional date range in catalog queries. This mechanism operates at the file-level, and it is the only way to filter-out temporal files that aren't needed for your simulation period.
+```console
+liam@/ExtData$ bashdatacatalog-list -am -r 2018-12-31,2020-01-01 InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
+```
 
-### Caveats
-Queries on GEOS-Chem input data catalogs **dont give the exact minimum input file requirements** like a dry-run would. Instead, the data catalogs are **meant to organize input data at a high-level**, so that you (a human) can select the data collections you need. This means query results will include more input files than strictly necessary, but **in practice, it is a relatively small overhead**. By restricting the granularity of selection and filtering, the catalogging system is a lot simpler to use and maintain.
+### Static Overhead
+Emission data collections that use the `C` flag in HEMCO (i.e., "recycling" where the first/last year of data is recycled for simulation dates before/after the data's temporal coverage) need to classify the first/last year of data as static assets rather than temporal assets. As a result, the `OFFLINE_BIOVOC/v2019-10` and `OFFLINE_SEASALT/v2019-01` collections each have about ~100 GB of static data. **This means that the minimum size of ExtData using the bashdatacatalog is ~300 GB** (this is static data and data which isn't easily classified from the top-down). It's essentially a one-time overhead, and in practice it's a small price. **Once you have this "static overhead" downloaded, subsequent downloads will only be the required data.**
 
-Here are the specifics of the "extra" data that query results will include:
-- For climatological data collections, the first and last year of data are considered "always required" (i.e., results of queries with date ranges will always include the first and last year of climatology data).
-- Emissions collections do not distinguish grid-specific or meteorology-specific files. `HEMCO/OFFLINE_BIOVOC/v2019-10` is a single collection which include 0.25°x0.3125° and 0.5°x0.625° files. 
+You can see the static overhead of each collection here: [Summary of Input Data Collection Sizes](http://geoschemdata.wustl.edu/ExtData/Reports/CollectionSizes.html) (see the "Total Size (Static)" column).
+
+## FAQ
+
+### How do I get data for optional emissions or specialty simulations?
+The default collections only enable (column 3) collections that are required for out-of-the-box GC-Classic and GCHP simulations. To enable data collections for optional emissions, search column 4 (collection comments) for keywords related to emission or speciatly simulation. Column 4 of `EmissionsInputs.csv` has comments that indicate the corresponding switch in `HEMCO_Config.rc`. For example, for APEI emissions:
+
+```console
+liam@/ExtData$ grep -r 'APEI' InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
+13.2/EmissionsInputs.csv:HEMCO/MASKS/v2018-09,http://geoschemdata.wustl.edu/ExtData/HEMCO/MASKS/v2018-09,1,For China mask and APEI and NEI2016_MONMEAN and DICE_Africa
+13.2/EmissionsInputs.csv:HEMCO/APEI/v2016-11,http://geoschemdata.wustl.edu/ExtData/HEMCO/APEI/v2016-11,0,Optional; APEI Canada
+13.3/EmissionsInputs.csv:HEMCO/MASKS/v2018-09,http://geoschemdata.wustl.edu/ExtData/HEMCO/MASKS/v2018-09,1,For China mask and APEI and NEI2016_MONMEAN and DICE_Africa
+13.3/EmissionsInputs.csv:HEMCO/APEI/v2016-11,http://geoschemdata.wustl.edu/ExtData/HEMCO/APEI/v2016-11,0,Optional; APEI Canada
+```
+
+This shows that the `HEMCO/APEI/v2016-11` is currently disabled (`0` in column 3), but it could be enable it by setting column 3 to a `1`. 
+
+_Note: Technically, only one catalog needs to enable it, but it would be good practice to enable it in both catalogs above._ 
+
+### After running the bashdatacatalog I'm still  missing files. What should I do?
+
+Please report it by [Opening and Issue](https://github.com/geoschem/input-data-catalogs/issues/new). Indexing all of the GEOS-Chem data has been a major organizational effort, and it is likely we have a few minor errors. It shouldn't take long to fix once you have reported the issue.
+
+### Where should I go for help?
+
+Feel free to open an issue if you have any questions or need help.
