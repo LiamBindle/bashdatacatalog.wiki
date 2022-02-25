@@ -1,4 +1,8 @@
-This Wiki has instructions for using the bashdatacatalog. This is a work-in-progress, so please bear with me.
 
-## FAQ
-- todo
+# 💡 Documentation
+
+* For GEOS-Chem users, see [Instructions for GEOS-Chem Users](https://github.com/LiamBindle/bashdatacatalog/wiki/Instructions-for-GEOS-Chem-Users)
+
+
+* For general set up, see [Install Instructions](https://github.com/LiamBindle/bashdatacatalog/wiki/1.-Installation)
+* For general usage, see [Basic Usage Instructions](https://github.com/LiamBindle/bashdatacatalog/wiki/2.-Basic-Usage)
