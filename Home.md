@@ -1,5 +1,7 @@
+This Wiki has instructions for using the bashdatacatalog.
 
-# 💡 Documentation
+
+# 💡 Documentation Links
 
 * For GEOS-Chem users, see [Instructions for GEOS-Chem Users](https://github.com/LiamBindle/bashdatacatalog/wiki/Instructions-for-GEOS-Chem-Users)
 
