@@ -190,6 +190,9 @@ Fetching metadata from 'http://geoschemdata.wustl.edu/ExtData/HEMCO/Yuan_XLAI/v2
 ```
 </details>
 
+
+_Note: Fetching should take about 1 minute. Recently, the GEOS-Chem data portal has had intermittent periods where it is slow to respond, so if fetching is taking a long time, try again later._
+
 Fetching downloads the latest metadata for every active collection in your catalogs. You should run `bashdatacatalog-fetch` whenever you add or modify a catalog, as well as periodically so you get updates to your collections (e.g., new meteorological data that is processed and added to the meteorological collections).
 
 Now that you have fetched, you can run `bashdatacatalog-list` commands. You can tailor this command the generate various types of file lists using its command-line arguments. See `bashdatacatalog-list -h` for details. A common use case is generating a list of required input files that missing in your local file system.
